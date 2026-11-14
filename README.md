@@ -65,12 +65,4 @@ Bu proje, PS4 konsollarda oyunları ve uygulamaları çalıştırmak için gerek
 
 ---
 
-## 🛠️ GitHub Pages ile Yayınlama Rehberi
 
-Bu projeyi kendi GitHub hesabınızda yayınlamak için:
-
-1. GitHub'da yeni bir repository oluşturun (Örnek: `ps4-host` veya `<kullanıcıadınız>.github.io`).
-2. Bu klasördeki dosyaları repoya yükleyin (push edin).
-3. GitHub deponuzun **Settings > Pages** sekmesine gidin.
-4. **Build and deployment > Branch** kısmını `main` (veya `master`) olarak seçip **Save** butonuna tıklayın.
-5. GitHub size `https://<kullanıcıadınız>.github.io/<reponame>/` şeklinde bir bağlantı verecektir. Müşterilerinize doğrudan bu adresi verebilirsiniz!
