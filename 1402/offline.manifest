@@ -1,0 +1,21 @@
+CACHE MANIFEST
+# version-volkan-1402-goldhen-v1
+# PS4 14.02 GoldHEN v2.4b18.14 (SlopKit + Afterglow) - VOLKAN BILGISAYAR
+
+CACHE:
+./
+index.html
+exploit.html
+host.js
+style.css
+../pspulse.png
+includes/payloads/HEN/goldhen_v2.4b18.14.bin
+src/slopkit-afterglow/afterglow.js
+src/slopkit-afterglow/core.js
+src/slopkit-afterglow/int64.js
+src/slopkit-afterglow/jb.js
+src/slopkit-afterglow/mem.js
+src/slopkit-afterglow/ps4_offsets.js
+
+NETWORK:
+*
