@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-PlayStation%204-151515?style=for-the-badge&logo=playstation&logoColor=a294ff" alt="Platform: PlayStation 4">
-  <img src="https://img.shields.io/badge/Sürüm%20Desteği-5.05--14.02-151515?style=for-the-badge&color=a294ff" alt="Sürüm Desteği: 5.05 - 14.02">
+  <img src="https://img.shields.io/badge/Sürüm%20Desteği-5.05--14.04-151515?style=for-the-badge&color=a294ff" alt="Sürüm Desteği: 5.05 - 14.04">
   <img src="https://img.shields.io/badge/Çalışma%20Modu-Tamamen%20Çevrimdışı-151515?style=for-the-badge&color=242424" alt="Çevrimdışı Çalışma">
   <img src="https://img.shields.io/badge/Arayüz-Türkçe%20ve%20Sade-151515?style=for-the-badge&color=a294ff" alt="Türkçe Arayüz">
 </p>
@@ -28,14 +28,15 @@ Bu proje, PS4 konsollarda oyunları ve uygulamaları çalıştırmak için gerek
 
 | # | Sistem Sürümü | Açıklama | Tavsiye Edilen GoldHEN |
 |---|---|---|---|
-| **01** | **14.02** | SlopKit Afterglow yöntemi | GoldHEN v2.4b18.14 (En Güncel) |
-| **02** | **13.02 – 14.00** | SlopKit Relapse yöntemi | GoldHEN v2.4b18.12 |
-| **03** | **11.00 – 13.00** | SlopKit Lapse / Poops yöntemi | GoldHEN v2.4b18.12 |
-| **04** | **6.00 – 11.02** | CSSFontFace UAF yöntemi | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
-| **05** | **9.00 – 9.60** | PSFree + Lapse kırma yöntemi | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
-| **06** | **7.00 – 8.52** | PSFree + Lapse kırma yöntemi | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
-| **07** | **6.72** | Özel 6.72 kırma menüsü | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
-| **08** | **5.05** | Klasik kararlı 5.05 kırma menüsü | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
+| **01** | **14.04** | AF_UNIX kırma yöntemi | GoldHEN &amp; HEN 2.2.0 (En Yeni) |
+| **02** | **14.02** | SlopKit Afterglow yöntemi | GoldHEN v2.4b18.14 |
+| **03** | **13.02 – 14.00** | SlopKit Relapse yöntemi | GoldHEN v2.4b18.12 |
+| **04** | **11.00 – 13.00** | SlopKit Lapse / Poops yöntemi | GoldHEN v2.4b18.12 |
+| **05** | **6.00 – 11.02** | CSSFontFace UAF yöntemi | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
+| **06** | **9.00 – 9.60** | PSFree + Lapse kırma yöntemi | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
+| **07** | **7.00 – 8.52** | PSFree + Lapse kırma yöntemi | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
+| **08** | **6.72** | Özel 6.72 kırma menüsü | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
+| **09** | **5.05** | Klasik kararlı 5.05 kırma menüsü | GoldHEN v2.4b18.12 (En Güncel) veya v2.4b18.10 |
 
 ---
 

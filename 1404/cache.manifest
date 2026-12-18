@@ -1,0 +1,24 @@
+CACHE MANIFEST
+# version-volkan-1404-goldhen-hen-v1
+# PS4 14.04 AF_UNIX Kirma Sistemi (GoldHEN + HEN 2.2.0) - VOLKAN BILGISAYAR
+
+CACHE:
+./
+index.html
+load.html
+rpc_worker.js
+../pspulse.png
+js/jb.js
+js/chain_afunix.js
+js/core.js
+js/mem.js
+js/int64.js
+js/ps4_offsets.js
+js/rpc_worker.js
+js/stages/01_fire_bh.js
+js/stages/02_hen_def.js
+bin/goldhen_1404.bin
+bin/hen_1404.bin
+
+NETWORK:
+*

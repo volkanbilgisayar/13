@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="tr" manifest="cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLKAN BİLGİSAYAR - PS4 14.04 Kırma (GoldHEN / HEN)</title>
+<link rel="icon" type="image/png" href="../pspulse.png">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #080a0f;
+    background: radial-gradient(circle at 50% 20%, #111827 0%, #080a0f 80%);
+    color: #e2e8f0;
+    font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Üst Başlık (Brand Navbar) */
+  #brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: rgba(14, 20, 30, 0.95);
+    border-bottom: 1px solid #1e293b;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+  .brand-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+  }
+  .brand-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: #ffffff;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #f8fafc;
+    text-transform: uppercase;
+  }
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #38bdf8;
+    letter-spacing: 0.05em;
+  }
+
+  /* Ana Kapsayıcı */
+  .page-container {
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 0 16px 32px;
+  }
+
+  .main-card {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  /* Durum Başlığı & Dönen Halka */
+  .status-spinner {
+    width: 52px;
+    height: 52px;
+    margin: 4px auto 16px;
+    border: 4px solid #1e293b;
+    border-top-color: #38bdf8;
+    border-right-color: #f59e0b;
+    border-radius: 50%;
+    animation: spin 0.85s linear infinite;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  #wrap {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  #state {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    color: #f8fafc;
+    letter-spacing: 0.02em;
+  }
+  #device {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0 0 10px;
+  }
+  #device b {
+    color: #f8fafc;
+    font-weight: 700;
+  }
+  #cache-status {
+    font-size: 12px;
+    color: #64748b;
+    min-height: 18px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  #cache-status.cacheok {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .ok { color: #34d399; }
+  .bad { color: #f87171; }
+  .warn { color: #fbbf24; }
+
+  /* BÜYÜK [ X ] GOLDHEN BAŞLAT BUTONU + İKİNCİL HEN BUTONU */
+  .action-container {
+    margin: 18px 0 24px;
+    text-align: center;
+  }
+  .action-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+    border: 2px solid #fde68a;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(245, 158, 11, 0.45);
+    color: #0b0d13;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    padding: 18px 24px;
+    text-align: center;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+  .action-btn:hover, .action-btn:focus {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    border-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.4), 0 10px 35px rgba(245, 158, 11, 0.7);
+    color: #000000;
+    transform: scale(1.02);
+  }
+  .action-btn-sub {
+    color: #451a03;
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+    letter-spacing: 0.01em;
+  }
+
+  .action-btn-sec {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    color: #cbd5e1;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 10px;
+    padding: 12px 18px;
+    text-align: center;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+  .action-btn-sec:hover, .action-btn-sec:focus {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  }
+  .action-btn-sub-sec {
+    color: #94a3b8;
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 3px;
+  }
+
+  /* SARI LOGO UYARI KUTUSU */
+  .yellow-alert-box {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(180, 83, 9, 0.12) 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+    animation: pulseBorder 2.5s infinite alternate;
+    text-align: left;
+  }
+  @keyframes pulseBorder {
+    0% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); border-color: #f59e0b; }
+    100% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.45); border-color: #fbbf24; }
+  }
+  .alert-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .alert-badge {
+    background: #f59e0b;
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .alert-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fbbf24;
+    letter-spacing: 0.02em;
+  }
+  .alert-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .alert-steps li {
+    border-left: 3px solid #f59e0b;
+    color: #fef3c7;
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 8px 0;
+    padding-left: 12px;
+  }
+  .alert-steps li b {
+    color: #ffffff;
+    background: rgba(245, 158, 11, 0.35);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .alert-steps .step-highlight {
+    background: rgba(245, 158, 11, 0.22);
+    border-left: 3px solid #ffffff;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .step-danger {
+    background: rgba(220, 38, 38, 0.22) !important;
+    border-left: 4px solid #ef4444 !important;
+    color: #fecaca !important;
+    padding: 10px 14px !important;
+    border-radius: 0 8px 8px 0 !important;
+    margin-top: 10px !important;
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+  }
+  .step-danger b {
+    color: #ffffff !important;
+    background: #dc2626 !important;
+    padding: 2px 7px !important;
+    border-radius: 4px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em !important;
+  }
+  .step-danger u {
+    color: #fef08a !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+  }
+  .alert-subtext {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(245, 158, 11, 0.4);
+    font-size: 13px;
+    color: #fde68a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* INSTAGRAM TANITIM KARTI */
+  .instagram-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid rgba(225, 48, 108, 0.4);
+    border-radius: 14px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    margin-bottom: 22px;
+  }
+  .instagram-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  }
+  .ig-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .ig-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ig-icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(220, 39, 67, 0.4);
+  }
+  .ig-icon-box svg {
+    width: 22px;
+    height: 22px;
+    fill: #ffffff;
+  }
+  .ig-titles {
+    display: flex;
+    flex-direction: column;
+  }
+  .ig-main-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .ig-handle {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f472b6;
+    letter-spacing: 0.02em;
+  }
+  .ig-badge-pill {
+    background: rgba(236, 72, 153, 0.15);
+    color: #f472b6;
+    border: 1px solid rgba(236, 72, 153, 0.3);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .ig-description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin: 0 0 12px;
+  }
+  .ig-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ig-feat {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .ig-footer-box {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #e2e8f0;
+  }
+  .ig-footer-box span b {
+    color: #f472b6;
+  }
+
+  .back-btn-row {
+    text-align: center;
+    margin: 16px 0 8px;
+  }
+  .back-link {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    transition: all 0.2s;
+  }
+  .back-link:hover, .back-link:focus {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+
+  .footer-brand {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #1e293b;
+  }
+
+  @media (max-width: 600px) {
+    .page-container { padding: 0 10px 24px; margin: 14px auto; }
+    .main-card { padding: 18px 14px; }
+    .action-btn { font-size: 18px; padding: 15px 16px; }
+    #state { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Üst Başlık (Volkan Bilgisayar) -->
+<header id="brand">
+  <div class="brand-content">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 9 18.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-title">VOLKAN BİLGİSAYAR</span>
+      <span class="brand-sub">PS4 Kırma &amp; Yazılım Servisi</span>
+    </div>
+  </div>
+</header>
+
+<div class="page-container">
+  <main class="main-card">
+    <div class="status-spinner"></div>
+    <div id="wrap">
+      <div id="state">PS4 v14.04 Kırma Sistemi</div>
+      <div id="device">Cihazınız taranıyor, lütfen bekleyin...</div>
+      <div id="cache-status">Çevrimdışı önbellek kontrol ediliyor...</div>
+    </div>
+
+    <!-- BÜYÜK [ X ] GOLDHEN BUTONU + ALTERNATİF HEN BUTONU -->
+    <div class="action-container">
+      <button id="startGoldhen" class="action-btn" tabindex="0">
+        ▶ GOLDHEN BAŞLAT [ X ]
+        <span class="action-btn-sub" id="btnCountdownSub">Yazılım sürümü ve önbellek bekleniyor...</span>
+      </button>
+      <button id="startHen" class="action-btn-sec" tabindex="0">
+        ⚙️ Alternatif: HEN 2.2.0 Başlat
+        <span class="action-btn-sub-sec">GoldHEN ile sorun yaşarsanız yedek HEN yükleyiciyi deneyebilirsiniz</span>
+      </button>
+    </div>
+
+    <!-- 14.04 ÖZEL KULLANIM, SÜRE VE PS TUŞU UYARI KUTUSU -->
+    <div class="yellow-alert-box">
+      <div class="alert-header">
+        <span class="alert-badge">HAYATİ ÖNEMLİ KURAL</span>
+        <span class="alert-title">14.04 SÜRÜMÜ BEKLEME VE ÇIKIŞ TALİMATI</span>
+      </div>
+      <ul class="alert-steps">
+        <li>
+          <b>1. ADIM (BAŞLATMA):</b> Yukarıdaki <b>GOLDHEN BAŞLAT [ X ]</b> butonuna tıklayın veya kumandadan <b>[ X ]</b> tuşuna basın <i>(önbellek hazır olduğunda 4 saniye içinde otomatik başlar)</i>.
+        </li>
+        <li class="step-highlight">
+          <b>2. ADIM (2 – 3.5 DAKİKA BEKLEYİN):</b> 14.04 sürümünde kırma işlemi diğer sürümlerden daha uzun sürer (<b>yaklaşık 2 – 3.5 dakika</b>). Sayfa donmuş gibi görünse bile ekrana dokunmayın; sol üst köşede <b>SARI RENKLİ "GoldHEN"</b> bildirimi gelene kadar sabırla bekleyin!
+        </li>
+        <li class="step-highlight" style="background: rgba(34, 197, 94, 0.22); border-left-color: #22c55e; color: #f0fdf4;">
+          <b>3. ADIM (ANA MENÜYE ÇIKIŞ):</b> Sarı logo geldikten sonra işlem tamamdır! <b>YALNIZCA KUMANDANIZIN TAM ORTASINDAKİ [ PS ] TUŞUNA</b> basarak doğrudan ana menüye dönün ve oyunlarınıza girin.
+        </li>
+        <li class="step-danger">
+          <b>⛔ DİKKAT: ASLA GERİ (O) VEYA YENİLE TUŞUNA BASMAYIN!</b><br>
+          14.04 sürümünde açılış başına yalnızca 1 deneme hakkı vardır. Geri tuşuna basarsanız veya sayfayı yenilerseniz işlem kilitlenir. Başarısız olursa Dinlenme Modu yerine <u>konsolu TAMAMEN KAPATIP YENİDEN BAŞLATIN (Cold Boot)</u>. Tarayıcıdan çıkmak için <u>HER ZAMAN PS tuşuna basınız!</u>
+        </li>
+      </ul>
+      <div class="alert-subtext">
+        <span>⚠️ <b>Not:</b> <i>"Yetersiz Sistem Belleği"</i> uyarısı çıkarsa korkmayın, kumandadan <b>TAMAM (X)</b> tuşuna basıp bekleyin. Konsol devam edecektir.</span>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM TAKİP KARTI -->
+    <section class="instagram-card">
+      <div class="ig-top">
+        <div class="ig-brand-row">
+          <div class="ig-icon-box">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <div class="ig-titles">
+            <span class="ig-main-title">Volkan Bilgisayar</span>
+            <span class="ig-handle">@volkanbilgisayar</span>
+          </div>
+        </div>
+        <span class="ig-badge-pill">Takip Edin</span>
+      </div>
+
+      <p class="ig-description">
+        En güncel <b>Türkçe Yamalı Oyunlar</b>, PS4 / PS5 kırma güncellemeleri, oyun yükleme ve teknik destek hizmetleri için bizi Instagram'dan takip edin!
+      </p>
+
+      <div class="ig-features">
+        <span class="ig-feat">🎮 Yeni Çıkan Oyunlar</span>
+        <span class="ig-feat">🇹🇷 Türkçe Oyun Yamaları</span>
+        <span class="ig-feat">⚡ Hızlı Teknik Destek</span>
+        <span class="ig-feat">🛠️ Bakım &amp; Onarım</span>
+      </div>
+
+      <div class="ig-footer-box">
+        <span>Instagram Arama: <b>volkanbilgisayar</b></span>
+        <span>Takipte Kalın 🔔</span>
+      </div>
+    </section>
+
+    <div class="back-btn-row">
+      <a href="../index.html" class="back-link">◀ TÜM SÜRÜMLER (ANA MENÜYE DÖN)</a>
+    </div>
+
+    <footer class="footer-brand">
+      VOLKAN BİLGİSAYAR // PS4 14.04 Kırma Sistemi (GoldHEN + HEN 2.2.0)
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search || location.hash.slice(1));
+  var forced = params.get("force") === "1";
+
+  var ua = navigator.userAgent || "";
+  var m = /PlayStation\s+4[\/ ](\d+)\.([0-9A-Fa-f]{1,2})/i.exec(ua);
+  var fwKey = null;
+  if (m) {
+    var minorNum = parseInt(m[2], 16);
+    if (!isNaN(minorNum)) {
+      var minorHex = minorNum.toString(16);
+      if (minorHex.length < 2) minorHex = "0" + minorHex;
+      fwKey = m[1] + "." + minorHex;
+    }
+  }
+  var is1404 = fwKey === "14.04";
+
+  var stateEl = document.getElementById("state");
+  var deviceEl = document.getElementById("device");
+  var cacheStatusEl = document.getElementById("cache-status");
+  var startGoldhenBtn = document.getElementById("startGoldhen");
+  var startHenBtn = document.getElementById("startHen");
+  var countdownSub = document.getElementById("btnCountdownSub");
+
+  if (is1404) {
+    if (stateEl) stateEl.innerHTML = 'PS4 v14.04 <span class="ok" style="font-size:18px;">(Tespit Edildi)</span>';
+    if (deviceEl) deviceEl.innerHTML = 'Konsol Sürümü: <b>PS4 v14.04</b> &middot; <span class="ok">GoldHEN Otomatik Kırma Hazır</span>';
+  } else if (forced) {
+    if (stateEl) stateEl.innerHTML = 'PS4 v14.04 <span class="warn" style="font-size:18px;">(Zorlama Modu)</span>';
+    if (deviceEl) deviceEl.innerHTML = 'Mod: <b>Manuel Test / Zorlama</b> &middot; <span class="warn">Çalıştırma Aktif</span>';
+  } else if (fwKey) {
+    if (stateEl) stateEl.innerHTML = 'PS4 v' + fwKey + ' <span class="warn" style="font-size:18px;">(14.04 Değil)</span>';
+    if (deviceEl) deviceEl.innerHTML = 'Bu menü <b>PS4 v14.04</b> içindir. Kendi sürümünüzü ana menüden seçiniz.';
+  } else {
+    if (stateEl) stateEl.textContent = 'Cihaz Tespiti: PS4 14.04';
+    if (deviceEl) deviceEl.innerHTML = 'Tarayıcı: <b>PC / Mobil</b> &middot; PS4 v14.04 üzerinden açtığınızda otomatik algılanır';
+  }
+
+  var launching = false;
+  var countdown = 4;
+  var timer = null;
+  var timerStarted = false;
+  var timerCancelled = false;
+
+  function launchExploit(payloadName) {
+    if (launching) return;
+    launching = true;
+    cancelTimer();
+    if (startGoldhenBtn) startGoldhenBtn.disabled = true;
+    if (startHenBtn) startHenBtn.disabled = true;
+    try { sessionStorage.setItem("ps4-1404-armed", "yes"); } catch (e) {}
+    var hash = "payload=" + (payloadName === "hen" ? "hen" : "goldhen") + (forced ? "&force=1" : "");
+    location.href = "load.html#" + hash;
+  }
+
+  function cancelTimer() {
+    timerCancelled = true;
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    if (countdownSub && !launching) {
+      countdownSub.textContent = "GoldHEN'i başlatmak için [ X ] tuşuna veya butona tıklayın.";
+    }
+  }
+
+  function startCountdownIfReady() {
+    if (timerStarted || timerCancelled || launching) return;
+    if (!is1404) {
+      if (countdownSub) {
+        countdownSub.textContent = forced
+          ? "Başlatmak için GoldHEN butonuna veya [ X ] tuşuna basın."
+          : (fwKey ? "Lütfen ana menüden kendi sürümünüzü seçiniz." : "Başlatmak için butona tıklayın veya [ X ] tuşuna basın.");
+      }
+      return;
+    }
+    timerStarted = true;
+    if (countdownSub) {
+      countdownSub.textContent = countdown + " saniye içinde GoldHEN otomatik başlatılıyor... (Durdurmak için yön tuşuna basın)";
+    }
+    timer = setInterval(function () {
+      countdown--;
+      if (countdown > 0) {
+        if (countdownSub) {
+          countdownSub.textContent = countdown + " saniye içinde GoldHEN otomatik başlatılıyor... (Durdurmak için yön tuşuna basın)";
+        }
+      } else {
+        clearInterval(timer);
+        timer = null;
+        if (countdownSub) {
+          countdownSub.textContent = "GoldHEN kırma ekranı açılıyor, lütfen bekleyin...";
+        }
+        launchExploit("goldhen");
+      }
+    }, 1000);
+  }
+
+  if (startGoldhenBtn) {
+    startGoldhenBtn.onclick = function () { launchExploit("goldhen"); };
+    startGoldhenBtn.focus();
+  }
+  if (startHenBtn) {
+    startHenBtn.onclick = function () { launchExploit("hen"); };
+  }
+
+  window.addEventListener("keydown", function (e) {
+    var code = e.keyCode || e.which;
+    if (code === 13 || code === 32) {
+      var active = document.activeElement;
+      if (active === startHenBtn) {
+        e.preventDefault();
+        launchExploit("hen");
+      } else if (active === startGoldhenBtn || active === document.body || !active) {
+        e.preventDefault();
+        launchExploit("goldhen");
+      }
+    } else if (code >= 37 && code <= 40) {
+      cancelTimer();
+    }
+  }, false);
+
+  window.addEventListener("mousedown", function () {
+    cancelTimer();
+  }, false);
+
+  // AppCache yönetimi (çevrimdışı indirme bitmeden yönlendirme yapmaz)
+  var cache = window.applicationCache;
+  if (!cache) {
+    if (cacheStatusEl) {
+      cacheStatusEl.textContent = "Menü hazır";
+      cacheStatusEl.className = "cacheok";
+    }
+    startCountdownIfReady();
+  } else {
+    var appCacheActive = false;
+    function markCacheReady(msg) {
+      if (cacheStatusEl) {
+        cacheStatusEl.textContent = msg || "Çevrimdışı hafıza hazır — İnternetsiz kullanılabilir";
+        cacheStatusEl.className = "cacheok";
+      }
+      startCountdownIfReady();
+    }
+    cache.addEventListener("checking", function () {
+      appCacheActive = true;
+      if (cacheStatusEl) cacheStatusEl.textContent = "Çevrimdışı hafıza kontrol ediliyor…";
+    }, false);
+    cache.addEventListener("downloading", function () {
+      appCacheActive = true;
+      if (countdownSub && is1404 && !timerCancelled) {
+        countdownSub.textContent = "Önbellek indiriliyor, tamamlanınca otomatik başlayacak...";
+      }
+      if (cacheStatusEl) cacheStatusEl.textContent = "Çevrimdışı dosyalar kaydediliyor…";
+    }, false);
+    cache.addEventListener("progress", function (e) {
+      appCacheActive = true;
+      if (cacheStatusEl && e && e.total) {
+        cacheStatusEl.textContent = "Önbelleğe alınıyor: %" + Math.round((e.loaded / e.total) * 100);
+      }
+    }, false);
+    cache.addEventListener("cached", function () {
+      markCacheReady("Çevrimdışı hafızaya kaydedildi ✓ — İnternetsiz kullanılabilir");
+    }, false);
+    cache.addEventListener("noupdate", function () {
+      markCacheReady("Çevrimdışı hafıza hazır — İnternetsiz kullanılabilir");
+    }, false);
+    cache.addEventListener("obsolete", function () {
+      markCacheReady("Menü hazır");
+    }, false);
+    cache.addEventListener("updateready", function () {
+      try { cache.swapCache(); } catch (e) {}
+      if (cacheStatusEl) cacheStatusEl.textContent = "Yeni sürüm yüklendi, yenileniyor…";
+      location.reload();
+    }, false);
+    cache.addEventListener("error", function () {
+      markCacheReady("Hafızadaki önbellek hazır — Çevrimdışı kullanılabilir");
+    }, false);
+
+    // Eğer hali hazırda IDLE veya UNCACHED kalırsa kısa süre içinde başlat
+    if (cache.status === 1) {
+      markCacheReady("Çevrimdışı hafıza hazır — İnternetsiz kullanılabilir");
+    } else if (cache.status === 0) {
+      setTimeout(function () {
+        if (!appCacheActive && !timerStarted && !timerCancelled) {
+          startCountdownIfReady();
+        }
+      }, 1200);
+    }
+  }
+})();
+
+// Geri (O) tuşu döngü koruması
+(function () {
+  try {
+    history.pushState(null, null, location.href);
+    window.addEventListener("popstate", function () {
+      history.pushState(null, null, location.href);
+      alert("DİKKAT: Lütfen GERİ tuşuna basmayınız!\n\nKırma işlemi tamamlandıysa, kumandanızın TAM ORTASINDAKİ [PS] TUŞUNA basarak doğrudan ana menüye dönünüz.");
+    });
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
